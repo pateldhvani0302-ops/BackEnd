@@ -9,7 +9,7 @@ const cors = require("cors");
 const path = require("path");
 const fs = require("fs");
 
-// Load the MongoDB connection details from config.env (on render.com they are set as environment variables)
+
 require("dotenv").config({ path: path.join(__dirname, "config.env") });
 
 const { MongoClient, ObjectId } = require("mongodb");
@@ -31,13 +31,15 @@ app.use(cors());
 // Parse JSON request bodies (used by POST /orders and PUT /lessons/:id)
 app.use(express.json());
 
-// ---------------------------------------------------------------------------
+
 // MIDDLEWARE A: Logger - outputs every request to the server console.
 // Example line:
 // [2026-12-01T14:03:22.115Z] PUT /lessons/6750... -> 200 (41 ms) body={"space":3}
 // It shows: the time, HTTP method, URL, response status code, how long it took,
 // and (for POST/PUT) the JSON body that was sent.
 // ---------------------------------------------------------------------------
+// My logger: prints time, method, URL, status code, time taken, and body for POST/PUT.
+// It waits for "finish" so the status code is known. next() sends the request on.
 app.use(function (request, response, next) {
     const start = Date.now();
 
