@@ -71,6 +71,10 @@ app.use("/images", function (request, response, next) {
     const fileName = path.basename(decodeURIComponent(request.path));
     const filePath = path.join(imagesFolder, fileName);
 
+        // Check whether the requested image exists.
+    // If it doesn't (or it's not a file), reply with 404 and an error message;
+    // otherwise send the image back to the browser.
+    fs.stat(filePath, function (err, fileInfo) {
     fs.stat(filePath, function (err, fileInfo) {
         if (err || !fileInfo.isFile()) {
             response.status(404).json({ error: "Image not found: " + fileName });
