@@ -182,11 +182,21 @@ app.get("/teachers/:id/lessons", async function (request, response, next) {
         next(err);
     }
 });
+// GET /orders - returns every saved order (handy for checking orders in Postman)
+app.get("/orders", async function (request, response, next) {
+    try {
+        const orders = await db.collection("orders").find({}).toArray();
+        response.json(orders);
+    } catch (err) {
+        next(err);
+    }
+});
 
 // REST B: POST /orders - saves a new order to the "orders" collection
 // Expected body:
 // { "name": "Jane Smith", "phone": "07123456789",
 //   "lessons": [ { "lessonId": "<id>", "spaces": 2 }, ... ] }
+
 app.post("/orders", async function (request, response, next) {
     try {
         const body = request.body || {};
