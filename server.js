@@ -48,8 +48,7 @@ app.use(function (request, response, next) {
         let line = "[" + new Date().toISOString() + "] " +
             request.method + " " + request.originalUrl +
             " -> " + response.statusCode +
-            " (" + (Date.now() - start) + " ms)";
-
+            " (" + (Date.now() - start) + " ms) from " + request.ip;
         if (request.method === "POST" || request.method === "PUT") {
             line += " body=" + JSON.stringify(request.body);
         }
