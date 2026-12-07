@@ -91,7 +91,7 @@ function isValidId(id) {
 
 app.get("/", function (request, response) {
     response.json({
-        message: "After School Classes API - Dhvani Patel (M01044472)",
+               message: "Welcome to the After School Classes API by Dhvani Patel (M01044472)",
         routes: [
             "GET /lessons",
             "GET /search?q=term",
@@ -182,15 +182,7 @@ app.get("/teachers/:id/lessons", async function (request, response, next) {
         next(err);
     }
 });
-// GET /orders - returns every saved order (handy for checking orders in Postman)
-app.get("/orders", async function (request, response, next) {
-    try {
-        const orders = await db.collection("orders").find({}).toArray();
-        response.json(orders);
-    } catch (err) {
-        next(err);
-    }
-});
+
 
 // REST B: POST /orders - saves a new order to the "orders" collection
 // Expected body:
