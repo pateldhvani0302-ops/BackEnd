@@ -1,7 +1,8 @@
 {
   "name": "m01044472-after-school-backend",
   "version": "1.0.0",
-  "description": "CST3144 coursework back-end: Express.js REST API + MongoDB Atlas (Dhvani Patel, M01044472)",  "keywords": ["express", "mongodb", "rest-api", "coursework"],
+  "description": "CST3144 coursework back-end: Express.js REST API + MongoDB Atlas (Dhvani Patel, M01044472)",  
+  "keywords": ["express", "mongodb", "rest-api", "coursework"],
   "author": "Dhvani Patel (M01044472)",
   "license": "ISC",
   "type": "commonjs",

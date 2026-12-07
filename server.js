@@ -91,7 +91,7 @@ function isValidId(id) {
 
 app.get("/", function (request, response) {
     response.json({
-               message: "Welcome to the After School Classes API by Dhvani Patel (M01044472)",
+             message: "Welcome to the After School Classes API by Dhvani Patel (M01044472)",
         routes: [
             "GET /lessons",
             "GET /search?q=term",
