@@ -6,7 +6,7 @@
   { "topic": "Art",       "location": "Mill Hill",     "price": 70,  "space": 5, "icon": "fa-solid fa-palette",        "image": "art.svg" },
   { "topic": "Coding",    "location": "Hendon",        "price": 120, "space": 5, "icon": "fa-solid fa-laptop-code",    "image": "coding.svg" },
   { "topic": "Drama",     "location": "Finchley",      "price": 75,  "space": 5, "icon": "fa-solid fa-masks-theater",  "image": "drama.svg" },
-  { "topic": "Chess",     "location": "Edgware",       "price": 60,  "space": 5, "icon": "fa-solid fa-chess-knight",   "image": "chess.svg" },
+  { "topic": "Chess",     "location": "Hendon",       "price": 60,  "space": 5, "icon": "fa-solid fa-chess-knight",   "image": "chess.svg" },
   { "topic": "French",    "location": "Colindale",     "price": 95,  "space": 5, "icon": "fa-solid fa-language",       "image": "french.svg" },
   { "topic": "Football",  "location": "Mill Hill",     "price": 65,  "space": 5, "icon": "fa-solid fa-futbol",         "image": "football.svg" },
   { "topic": "Swimming",  "location": "Finchley",      "price": 80,  "space": 5, "icon": "fa-solid fa-person-swimming","image": "swimming.svg" },
