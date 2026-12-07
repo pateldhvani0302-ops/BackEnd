@@ -183,7 +183,15 @@ app.get("/teachers/:id/lessons", async function (request, response, next) {
     }
 });
 
-
+// GET /orders - returns every saved order (handy for checking orders in Postman)
+app.get("/orders", async function (request, response, next) {
+    try {
+        const orders = await db.collection("orders").find({}).toArray();
+        response.json(orders);
+    } catch (err) {
+        next(err);
+    }
+});
 // REST B: POST /orders - saves a new order to the "orders" collection
 // Expected body:
 // { "name": "Jane Smith", "phone": "07123456789",
@@ -277,7 +285,7 @@ app.put("/lessons/:id", async function (request, response, next) {
 // CHALLENGE: Enrolment - GET /enrolment/:lessonid
 // Returns how many spaces have been bought for a lesson, by adding up "spaces"
 // for that lesson across every order in the orders collection.
-// It loops through every order and adds up "spaces" for the matching lessonId.
+
 app.get("/enrolment/:lessonid", async function (request, response, next) {
     try {
         const lessonId = request.params.lessonid;
